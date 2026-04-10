@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-foreground: #ffffff;
+  --color-mint: #55e6c1;
+  --color-card: #161616;
+  --color-card-foreground: #ffffff;
+  --color-border: #2a2a2a;
+  --color-primary: #55e6c1;
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: #27272a;
+  --color-secondary-foreground: #fafafa;
+  --color-accent: #55e6c1;
+  --color-accent-foreground: #0a0a0a;
+  --color-muted: #27272a;
+  --color-muted-foreground: #a1a1aa;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.text-lift {
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9), 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(85, 230, 193, 0.3);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-mint to-emerald-400;
+}

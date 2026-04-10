@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(du -sh .next/*)",
+      "Bash(du -sh node_modules/*)",
+      "Bash(find src:*)",
+      "Bash(next telemetry:*)",
+      "Bash(npx next:*)",
+      "Bash(npm cache:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
