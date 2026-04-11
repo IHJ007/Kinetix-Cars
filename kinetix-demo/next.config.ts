@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV !== "development",
   },
   // Enable caching for faster rebuilds
-  generateBuildId: async () => {
-    return "kinetix-demo-build";
+  /*generateBuildId: async () => {
+    return "kinetix-demo-build";*/
   },
   // Optimize images and assets
   images: {
