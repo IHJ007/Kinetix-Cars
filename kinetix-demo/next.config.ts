@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
   },
   // Enable caching for faster rebuilds
   /*generateBuildId: async () => {
-    return "kinetix-demo-build";*/
-  },
+    return "kinetix-demo-build";
+  },*/
   // Optimize images and assets
   images: {
     deviceSizes: [640, 768, 1024, 1280, 1920],
@@ -21,5 +21,4 @@ const nextConfig: NextConfig = {
     resolveExtensions: [".tsx", ".ts", ".js", ".jsx", ".json"],
   },
 };
-
 export default nextConfig;
