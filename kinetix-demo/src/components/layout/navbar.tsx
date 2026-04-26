@@ -64,7 +64,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute left-0 right-0 top-16 flex max-h-[calc(100vh-4rem)] flex-col space-y-5 overflow-y-auto border-b border-white/10 glass px-4 py-6 md:hidden sm:top-20 sm:max-h-[calc(100vh-5rem)] sm:py-8"
+            className="absolute left-0 right-0 top-16 z-50 flex max-h-[calc(100vh-4rem)] flex-col space-y-5 overflow-y-auto border-b border-white/10 bg-black/80 px-4 py-6 backdrop-blur-xl md:hidden sm:top-20 sm:max-h-[calc(100vh-5rem)] sm:py-8"
           >
             <Link href="/models" onClick={closeMenu} className="text-base font-bold uppercase tracking-wide text-zinc-400 hover:text-mint">
               Models
