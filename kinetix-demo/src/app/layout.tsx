@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${geistMono.variable} antialiased font-sans bg-black text-white`}>
+      <body className={`${inter.variable} ${geistMono.variable} overflow-x-hidden bg-black font-sans text-white antialiased`}>
         <Navbar />
         <main className="min-h-screen">
           {children}

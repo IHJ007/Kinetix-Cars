@@ -28,20 +28,20 @@ export default function CarDetailsPage() {
   }, [vehicleId]);
 
   if (!car) {
-    return <div className="pt-32 text-center text-white">Vehicle Not Found</div>;
+    return <div className="pt-28 text-center text-white md:pt-32">Vehicle Not Found</div>;
   }
 
   return (
-    <main className="bg-black min-h-screen pt-32 pb-24 px-4">
+    <main className="min-h-screen bg-black px-4 pb-16 pt-28 md:pb-24 md:pt-32">
       <div className="max-w-7xl mx-auto">
         <Link
           href="/models"
-          className="flex items-center text-zinc-500 hover:text-mint mb-12 transition-colors uppercase font-bold tracking-widest text-xs"
+          className="mb-8 flex items-center text-xs font-bold uppercase tracking-wide text-zinc-500 transition-colors hover:text-mint sm:mb-12 sm:tracking-widest"
         >
           <ChevronLeft className="w-4 h-4 mr-2" /> Back to Lineup
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative group">
             <div className="aspect-[16/9] overflow-hidden border border-white/10">
               <img
@@ -50,42 +50,42 @@ export default function CarDetailsPage() {
                 className="w-full h-full object-cover grayscale-0"
               />
             </div>
-            <div className="grid grid-cols-2 gap-4 mt-4">
-              <div className="bg-zinc-900/50 p-4 border border-white/5">
-                <span className="block text-[10px] text-zinc-500 uppercase font-bold tracking-widest">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="border border-white/5 bg-zinc-900/50 p-4">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                   Unique ID
                 </span>
-                <span className="block text-white font-black uppercase mt-1">{car.id}</span>
+                <span className="mt-1 block break-all font-black uppercase text-white">{car.id}</span>
               </div>
-              <div className="bg-zinc-900/50 p-4 border border-white/5">
-                <span className="block text-[10px] text-zinc-500 uppercase font-bold tracking-widest">
+              <div className="border border-white/5 bg-zinc-900/50 p-4">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                   Slug
                 </span>
-                <span className="block text-white font-black uppercase mt-1">{car.slug}</span>
+                <span className="mt-1 block break-all font-black uppercase text-white">{car.slug}</span>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-4 mt-4">
-              <div className="bg-zinc-900/50 p-6 border border-white/5 text-center">
-                <span className="block text-mint font-black text-2xl italic">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="border border-white/5 bg-zinc-900/50 p-5 text-center sm:p-6">
+                <span className="block text-2xl font-black italic text-mint">
                   {car.range}km
                 </span>
-                <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">
+                <span className="text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                   Range
                 </span>
               </div>
-              <div className="bg-zinc-900/50 p-6 border border-white/5 text-center">
-                <span className="block text-white font-black text-2xl italic">
+              <div className="border border-white/5 bg-zinc-900/50 p-5 text-center sm:p-6">
+                <span className="block text-2xl font-black italic text-white">
                   {car.acceleration}
                 </span>
-                <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">
+                <span className="text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                   0-100 km/h
                 </span>
               </div>
-              <div className="bg-zinc-900/50 p-6 border border-white/5 text-center">
-                <span className="block text-white font-black text-2xl italic">
+              <div className="border border-white/5 bg-zinc-900/50 p-5 text-center sm:p-6">
+                <span className="block text-2xl font-black italic text-white">
                   {car.topSpeed}
                 </span>
-                <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">
+                <span className="text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                   Top Speed
                 </span>
               </div>
@@ -96,15 +96,15 @@ export default function CarDetailsPage() {
             <Badge className="bg-mint text-black self-start mb-4 rounded-none font-black uppercase tracking-tighter">
               {car.type}
             </Badge>
-            <h1 className="text-5xl md:text-7xl font-black italic text-white uppercase tracking-tighter mb-2">
+            <h1 className="mb-2 text-4xl font-black italic uppercase tracking-tighter text-white sm:text-5xl md:text-7xl">
               {car.name}
             </h1>
-            <p className="text-zinc-400 font-bold uppercase tracking-widest mb-4">
+            <p className="mb-4 text-sm font-bold uppercase tracking-wide text-zinc-400 sm:tracking-widest">
               {car.model} - {car.year}
             </p>
-            <p className="text-3xl font-black text-mint italic mb-8">{car.price}</p>
+            <p className="mb-8 text-2xl font-black italic text-mint sm:text-3xl">{car.price}</p>
 
-            <p className="text-zinc-400 font-bold uppercase tracking-widest leading-relaxed mb-8">
+            <p className="mb-8 text-sm font-bold uppercase leading-relaxed tracking-wide text-zinc-400 sm:tracking-widest">
               {car.description}
             </p>
 
@@ -112,17 +112,17 @@ export default function CarDetailsPage() {
               {car.tech.map((tech) => (
                 <span
                   key={tech}
-                  className="bg-white/5 border border-white/10 px-3 py-1 text-[10px] text-zinc-200 font-black uppercase tracking-widest"
+                  className="border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-zinc-200 sm:tracking-widest"
                 >
                   {tech}
                 </span>
               ))}
             </div>
 
-            <div className="grid grid-cols-2 gap-8 mb-12">
+            <div className="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
               {car.specs.map((spec) => (
                 <div key={spec.label} className="border-b border-white/5 pb-4">
-                  <span className="block text-zinc-500 text-[10px] uppercase font-bold tracking-widest mb-1">
+                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                     {spec.label}
                   </span>
                   <span className="block text-white font-bold uppercase tracking-wider">
@@ -136,15 +136,15 @@ export default function CarDetailsPage() {
               <Button
                 asChild
                 size="lg"
-                className="w-full bg-mint text-black font-black uppercase tracking-tighter hover:bg-emerald-400 rounded-none h-16 text-xl"
+                className="h-14 w-full rounded-none bg-mint text-base font-black uppercase tracking-tighter text-black hover:bg-emerald-400 sm:h-16 sm:text-xl"
               >
                 <Link href="/book-test-drive">Book a Test Drive</Link>
               </Button>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/10 text-white font-black uppercase tracking-tighter rounded-none h-12 hover:bg-white/5 hover:text-mint transition-colors"
+                  className="h-12 rounded-none border-white/10 text-xs font-black uppercase tracking-tight text-white transition-colors hover:bg-white/5 hover:text-mint sm:text-sm"
                 >
                   <Link href="/financing">
                     <CreditCard className="w-4 h-4 mr-2" /> Financing Options
@@ -153,7 +153,7 @@ export default function CarDetailsPage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/10 text-white font-black uppercase tracking-tighter rounded-none h-12 hover:bg-white/5 hover:text-mint transition-colors"
+                  className="h-12 rounded-none border-white/10 text-xs font-black uppercase tracking-tight text-white transition-colors hover:bg-white/5 hover:text-mint sm:text-sm"
                 >
                   <Link href="/support">
                     <Shield className="w-4 h-4 mr-2" /> After-Sales Support
@@ -164,14 +164,14 @@ export default function CarDetailsPage() {
           </div>
         </div>
 
-        <section className="mt-20 pt-16 border-t border-white/10">
-          <h2 className="text-3xl font-black italic text-white uppercase mb-8">
+        <section className="mt-16 border-t border-white/10 pt-12 sm:mt-20 sm:pt-16">
+          <h2 className="mb-8 text-2xl font-black italic uppercase text-white sm:text-3xl">
             Key Highlights
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {car.highlights.map((item) => (
-              <div key={item} className="bg-zinc-900/50 p-6 border border-white/10">
-                <p className="text-zinc-200 font-bold uppercase tracking-wider text-sm">
+              <div key={item} className="border border-white/10 bg-zinc-900/50 p-5 sm:p-6">
+                <p className="text-sm font-bold uppercase tracking-wide text-zinc-200 sm:tracking-wider">
                   {item}
                 </p>
               </div>
@@ -179,8 +179,8 @@ export default function CarDetailsPage() {
           </div>
         </section>
 
-        <section className="mt-20 pt-24 border-t border-white/10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <section className="mt-16 border-t border-white/10 pt-16 sm:mt-20 sm:pt-24">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
             <div className="flex flex-col items-center text-center">
               <div className="w-16 h-16 bg-zinc-900 flex items-center justify-center mb-6">
                 <Shield className="text-mint w-8 h-8" />

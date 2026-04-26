@@ -21,46 +21,46 @@ export default function BookTestDrivePage() {
   }, []);
 
   return (
-    <main className="pt-32 pb-24 bg-black min-h-screen px-4">
+    <main className="min-h-screen bg-black px-4 pb-16 pt-28 md:pb-24 md:pt-32">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-5xl md:text-8xl font-black italic text-white uppercase tracking-tighter mb-8 text-lift">
+        <h1 className="mb-6 text-4xl font-black italic uppercase tracking-tighter text-white text-lift sm:text-5xl md:mb-8 md:text-8xl">
           Experience <span className="text-mint text-glow">Electric</span>
         </h1>
-        <p className="text-xl text-zinc-400 font-bold uppercase tracking-widest mb-16 max-w-2xl text-lift">
+        <p className="mb-10 max-w-2xl text-base font-bold uppercase tracking-wide text-zinc-400 text-lift sm:text-xl sm:tracking-widest md:mb-16">
           Book your personalized test drive session at our Banani showroom. 
         </p>
 
-        <form className="bg-zinc-900 p-8 md:p-12 border border-white/10 space-y-8" onSubmit={(e) => e.preventDefault()}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <form className="space-y-8 border border-white/10 bg-zinc-900 p-5 sm:p-8 md:p-12" onSubmit={(e) => e.preventDefault()}>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
             <div className="space-y-4">
-              <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Full Name</label>
+              <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 sm:tracking-[0.3em]">Full Name</label>
               <div className="relative">
                 <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input 
                   type="text" 
                   placeholder="Irfan"
-                  className="w-full bg-black border border-white/10 p-4 pl-12 text-white font-bold uppercase tracking-widest text-sm focus:border-mint focus:outline-none transition-colors"
+                  className="w-full border border-white/10 bg-black p-4 pl-12 text-sm font-bold uppercase tracking-wide text-white transition-colors focus:border-mint focus:outline-none sm:tracking-widest"
                 />
               </div>
             </div>
 
             <div className="space-y-4">
-              <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Phone Number</label>
+              <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 sm:tracking-[0.3em]">Phone Number</label>
               <div className="relative">
                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input 
                   type="tel" 
                   placeholder="+880 1XXX-XXXXXX"
-                  className="w-full bg-black border border-white/10 p-4 pl-12 text-white font-bold uppercase tracking-widest text-sm focus:border-mint focus:outline-none transition-colors"
+                  className="w-full border border-white/10 bg-black p-4 pl-12 text-sm font-bold uppercase tracking-wide text-white transition-colors focus:border-mint focus:outline-none sm:tracking-widest"
                 />
               </div>
             </div>
 
             <div className="space-y-4">
-              <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Model Interest</label>
+              <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 sm:tracking-[0.3em]">Model Interest</label>
               <div className="relative">
                 <Car className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-                <select className="w-full bg-black border border-white/10 p-4 pl-12 text-white font-bold uppercase tracking-widest text-sm focus:border-mint focus:outline-none transition-colors appearance-none">
+                <select className="w-full appearance-none border border-white/10 bg-black p-4 pl-12 text-sm font-bold uppercase tracking-wide text-white transition-colors focus:border-mint focus:outline-none sm:tracking-widest">
                   {vehicleNames.map((name) => (
                     <option key={name}>{name}</option>
                   ))}
@@ -69,22 +69,22 @@ export default function BookTestDrivePage() {
             </div>
 
             <div className="space-y-4">
-              <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Preferred Date</label>
+              <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 sm:tracking-[0.3em]">Preferred Date</label>
               <div className="relative">
                 <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 <input 
                   type="date" 
-                  className="w-full bg-black border border-white/10 p-4 pl-12 text-white font-bold uppercase tracking-widest text-sm focus:border-mint focus:outline-none transition-colors invert"
+                  className="w-full border border-white/10 bg-black p-4 pl-12 text-sm font-bold uppercase tracking-wide text-white transition-colors focus:border-mint focus:outline-none sm:tracking-widest invert"
                 />
               </div>
             </div>
           </div>
 
-          <Button className="w-full bg-mint text-black font-black uppercase tracking-tighter hover:bg-emerald-400 rounded-none h-16 text-xl">
+          <Button className="h-14 w-full rounded-none bg-mint text-base font-black uppercase tracking-tighter text-black hover:bg-emerald-400 sm:h-16 sm:text-xl">
             Confirm Booking <ChevronRight className="ml-2 w-5 h-5" />
           </Button>
           
-          <p className="text-center text-[10px] text-zinc-600 font-bold uppercase tracking-[0.2em]">
+          <p className="text-center text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-600 sm:tracking-[0.2em]">
             Our Banani showroom team will contact you within 2 hours to confirm your slot.
           </p>
         </form>

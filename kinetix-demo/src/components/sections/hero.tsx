@@ -28,7 +28,7 @@ type HeroProps = {
 
 export function Hero({ title, accent, description }: HeroProps) {
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
+    <section className="relative min-h-screen w-full bg-black">
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&q=80&w=2000"
@@ -39,28 +39,29 @@ export function Hero({ title, accent, description }: HeroProps) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,black_90%)]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl items-center px-4 pb-12 pt-24 text-center lg:pb-40">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          className="w-full"
         >
-          <h1 className="text-6xl md:text-[120px] font-black italic text-white uppercase tracking-tighter leading-[0.85] mb-8 text-lift">
+          <h1 className="mb-6 text-5xl font-black italic uppercase tracking-tighter leading-[0.85] text-white text-lift sm:text-6xl md:text-8xl lg:mb-8 lg:text-[120px]">
             {title} <br />
             <span className="text-mint text-glow">{accent}</span> TODAY
           </h1>
 
-          <p className="max-w-2xl mx-auto text-lg md:text-xl text-zinc-100 font-bold uppercase tracking-widest mb-12 leading-relaxed text-lift">
+          <p className="mx-auto mb-10 max-w-2xl text-base font-bold uppercase leading-relaxed tracking-wide text-zinc-100 text-lift sm:text-lg md:mb-12 md:text-xl md:tracking-widest">
             {description}
           </p>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-            <Button asChild size="lg" className="bg-mint text-black font-black uppercase tracking-tighter hover:bg-emerald-400 rounded-none px-12 h-16 text-xl">
+          <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 md:flex-row">
+            <Button asChild size="lg" className="h-14 w-full max-w-xs rounded-none bg-mint px-8 text-lg font-black uppercase tracking-tighter text-black hover:bg-emerald-400 sm:h-16 sm:px-12 sm:text-xl md:w-auto">
               <Link href="/models">
                 Explore Lineup <ChevronRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white/20 text-white font-black uppercase tracking-tighter hover:bg-white/10 rounded-none px-12 h-16 text-xl">
+            <Button asChild variant="outline" size="lg" className="h-14 w-full max-w-xs rounded-none border-white/20 px-8 text-lg font-black uppercase tracking-tighter text-white hover:bg-white/10 sm:h-16 sm:px-12 sm:text-xl md:w-auto">
               <Link href="/charging">
                 <Zap className="mr-2 w-5 h-5 text-mint" /> Charging Network
               </Link>
@@ -75,17 +76,17 @@ export function Hero({ title, accent, description }: HeroProps) {
         </span>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 z-20 w-full max-w-7xl -translate-x-1/2 px-4">
+      <div className="relative z-20 mx-auto mt-2 w-full max-w-7xl px-4 pb-8 lg:absolute lg:bottom-8 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:pb-0">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {CATEGORY_CARDS.map((category) => (
             <div
               key={category.name}
-              className="border border-white/10 bg-black/60 p-5 backdrop-blur-sm"
+              className="border border-white/10 bg-black/60 p-4 backdrop-blur-sm sm:p-5"
             >
-              <h3 className="text-mint text-xl font-black uppercase tracking-tighter">
+              <h3 className="text-mint text-lg font-black uppercase tracking-tighter sm:text-xl">
                 {category.name}
               </h3>
-              <p className="mt-2 text-[11px] font-bold uppercase tracking-widest text-zinc-300">
+              <p className="mt-2 text-[11px] font-bold uppercase tracking-wide text-zinc-300 sm:tracking-widest">
                 {category.description}
               </p>
             </div>

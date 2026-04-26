@@ -8,13 +8,14 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const closeMenu = () => setIsOpen(false);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-16 items-center justify-between sm:h-20">
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center space-x-2" onClick={closeMenu}>
               <span className="text-2xl font-black tracking-tighter text-mint italic">
                 KINETIX
               </span>
@@ -47,7 +48,8 @@ export function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-zinc-400 hover:text-mint p-2"
+              className="p-2 text-zinc-400 hover:text-mint"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -62,19 +64,22 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="md:hidden absolute top-20 left-0 right-0 glass border-b border-white/10 py-8 px-4 flex flex-col space-y-6"
+            className="absolute left-0 right-0 top-16 flex max-h-[calc(100vh-4rem)] flex-col space-y-5 overflow-y-auto border-b border-white/10 glass px-4 py-6 md:hidden sm:top-20 sm:max-h-[calc(100vh-5rem)] sm:py-8"
           >
-            <Link href="/models" className="text-lg font-bold uppercase tracking-widest text-zinc-400 hover:text-mint">
+            <Link href="/models" onClick={closeMenu} className="text-base font-bold uppercase tracking-wide text-zinc-400 hover:text-mint">
               Models
             </Link>
-            <Link href="/technology" className="text-lg font-bold uppercase tracking-widest text-zinc-400 hover:text-mint">
+            <Link href="/technology" onClick={closeMenu} className="text-base font-bold uppercase tracking-wide text-zinc-400 hover:text-mint">
               Tech
             </Link>
-            <Link href="/charging" className="text-lg font-bold uppercase tracking-widest text-zinc-400 hover:text-mint">
+            <Link href="/charging" onClick={closeMenu} className="text-base font-bold uppercase tracking-wide text-zinc-400 hover:text-mint">
               Charging
             </Link>
+            <Link href="/store" onClick={closeMenu} className="text-base font-bold uppercase tracking-wide text-zinc-400 hover:text-mint">
+              Store
+            </Link>
             <Link href="/book-test-drive">
-              <Button className="bg-mint text-black font-black uppercase tracking-tighter hover:bg-emerald-400 rounded-none w-full py-6">
+              <Button onClick={closeMenu} className="h-12 w-full rounded-none bg-mint text-sm font-black uppercase tracking-tighter text-black hover:bg-emerald-400 sm:h-14">
                 Book Test Drive
               </Button>
             </Link>

@@ -20,29 +20,30 @@ export function SavingsCalculator({ title, subtitle }: SavingsCalculatorProps) {
     SAVINGS_CONSTANTS.AVERAGE_MILEAGE_PER_LITER;
   const evElectricityNeeded =
     (distanceMonthly / 100) * SAVINGS_CONSTANTS.EV_EFFICIENCY_KWH_PER_100KM;
-  const monthlyEvCost = evElectricityNeeded * SAVINGS_CONSTANTS.ELECTRICITY_COST_PER_KWH;
+  const monthlyEvCost =
+    evElectricityNeeded * SAVINGS_CONSTANTS.ELECTRICITY_COST_PER_KWH;
   const monthlySavings = monthlyPetrolCost - monthlyEvCost;
 
   return (
-    <section className="py-24 bg-black px-4">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section className="bg-black px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="text-4xl md:text-6xl font-black italic text-white uppercase tracking-tighter">
+            <h2 className="text-3xl font-black italic uppercase tracking-tighter text-white sm:text-4xl md:text-6xl">
               {title}
             </h2>
-            <p className="mt-6 text-xl text-zinc-400 font-bold uppercase tracking-widest leading-relaxed">
+            <p className="mt-6 text-base font-bold uppercase leading-relaxed tracking-wide text-zinc-400 sm:text-xl sm:tracking-widest">
               {subtitle}
             </p>
 
             <div className="mt-12 space-y-8">
               <div>
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-sm font-black uppercase text-zinc-500 tracking-widest">
+                <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="text-xs font-black uppercase tracking-wide text-zinc-500 sm:text-sm sm:tracking-widest">
                     Current Monthly Fuel Cost (BDT)
                   </span>
-                  <span className="text-2xl font-black italic text-mint italic">
-                    ৳ {monthlyPetrolCost.toLocaleString()}
+                  <span className="text-2xl font-black italic text-mint">
+                    BDT {monthlyPetrolCost.toLocaleString()}
                   </span>
                 </div>
                 <Slider
@@ -54,23 +55,27 @@ export function SavingsCalculator({ title, subtitle }: SavingsCalculatorProps) {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <Card className="bg-zinc-900 border-white/5 p-6">
-                  <div className="flex items-center space-x-3 mb-2">
-                    <Fuel className="w-5 h-5 text-zinc-500" />
-                    <span className="text-xs font-bold uppercase text-zinc-500 tracking-widest">Petrol Cost</span>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Card className="border-white/5 bg-zinc-900 p-5 sm:p-6">
+                  <div className="mb-2 flex items-center space-x-3">
+                    <Fuel className="h-5 w-5 text-zinc-500" />
+                    <span className="text-xs font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
+                      Petrol Cost
+                    </span>
                   </div>
-                  <span className="text-2xl font-black italic text-white italic">
-                    ৳ {Math.round(monthlyPetrolCost).toLocaleString()}
+                  <span className="text-2xl font-black italic text-white">
+                    BDT {Math.round(monthlyPetrolCost).toLocaleString()}
                   </span>
                 </Card>
-                <Card className="bg-zinc-900 border-mint/20 border-2 p-6">
-                  <div className="flex items-center space-x-3 mb-2">
-                    <Zap className="w-5 h-5 text-mint" />
-                    <span className="text-xs font-bold uppercase text-mint tracking-widest">Kinetix Cost</span>
+                <Card className="border-2 border-mint/20 bg-zinc-900 p-5 sm:p-6">
+                  <div className="mb-2 flex items-center space-x-3">
+                    <Zap className="h-5 w-5 text-mint" />
+                    <span className="text-xs font-bold uppercase tracking-wide text-mint sm:tracking-widest">
+                      Kinetix Cost
+                    </span>
                   </div>
-                  <span className="text-2xl font-black italic text-mint italic">
-                    ৳ {Math.round(monthlyEvCost).toLocaleString()}
+                  <span className="text-2xl font-black italic text-mint">
+                    BDT {Math.round(monthlyEvCost).toLocaleString()}
                   </span>
                 </Card>
               </div>
@@ -78,30 +83,37 @@ export function SavingsCalculator({ title, subtitle }: SavingsCalculatorProps) {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-4 bg-mint/10 blur-3xl rounded-full" />
-            <div className="relative glass p-12 text-center border-white/10">
-              <span className="text-sm font-black uppercase text-zinc-500 tracking-widest">
+            <div className="absolute -inset-4 rounded-full bg-mint/10 blur-3xl" />
+            <div className="relative border-white/10 glass p-6 text-center sm:p-12">
+              <span className="text-xs font-black uppercase tracking-wide text-zinc-500 sm:text-sm sm:tracking-widest">
                 Estimated Monthly Savings
               </span>
-              <div className="mt-6 text-7xl md:text-9xl font-black italic tracking-tighter text-white uppercase italic">
-                ৳{Math.round(monthlySavings).toLocaleString()}
+              <div className="mt-6 break-words text-5xl font-black italic uppercase tracking-tighter text-white sm:text-7xl md:text-9xl">
+                BDT {Math.round(monthlySavings).toLocaleString()}
               </div>
-              <p className="mt-6 text-lg font-bold uppercase tracking-widest text-mint">
-                That&apos;s ৳ {Math.round(monthlySavings * 12).toLocaleString()} per year
+              <p className="mt-6 text-sm font-bold uppercase tracking-wide text-mint sm:text-lg sm:tracking-widest">
+                That&apos;s BDT {Math.round(monthlySavings * 12).toLocaleString()} per
+                year
               </p>
 
-              <div className="mt-12 pt-12 border-t border-white/10 grid grid-cols-3 gap-8">
+              <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:mt-12 sm:grid-cols-3 sm:gap-8 sm:pt-12">
                 <div>
-                  <div className="text-2xl font-black text-white italic">0</div>
-                  <div className="text-[10px] font-bold uppercase text-zinc-500 tracking-widest">CO2 Emission</div>
+                  <div className="text-2xl font-black italic text-white">0</div>
+                  <div className="text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
+                    CO2 Emission
+                  </div>
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-white italic">1/5</div>
-                  <div className="text-[10px] font-bold uppercase text-zinc-500 tracking-widest">Service Cost</div>
+                  <div className="text-2xl font-black italic text-white">1/5</div>
+                  <div className="text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
+                    Service Cost
+                  </div>
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-white italic">100%</div>
-                  <div className="text-[10px] font-bold uppercase text-zinc-500 tracking-widest">Renewable</div>
+                  <div className="text-2xl font-black italic text-white">100%</div>
+                  <div className="text-[10px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
+                    Renewable
+                  </div>
                 </div>
               </div>
             </div>

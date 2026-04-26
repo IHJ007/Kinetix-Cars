@@ -20,23 +20,23 @@ type ChargingMapProps = {
 
 export function ChargingMap({ title, subtitle, dialogTitle, dialogStatus }: ChargingMapProps) {
   return (
-    <section className="py-24 bg-zinc-950 px-4 border-y border-white/5">
+    <section className="border-y border-white/5 bg-zinc-950 px-4 py-16 md:py-24">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-5xl font-black italic text-white uppercase tracking-tighter">
+        <h2 className="text-3xl font-black italic uppercase tracking-tighter text-white md:text-5xl">
           {title}
         </h2>
-        <p className="mt-4 text-zinc-400 font-bold uppercase tracking-widest max-w-xl mx-auto">
+        <p className="mx-auto mt-4 max-w-xl text-sm font-bold uppercase tracking-wide text-zinc-400 sm:tracking-widest">
           {subtitle}
         </p>
 
         <Dialog>
           <DialogTrigger asChild>
-            <Button className="mt-12 bg-transparent border-2 border-mint text-mint font-black uppercase tracking-tighter hover:bg-mint hover:text-black rounded-none px-12 py-8 text-xl">
-              <MapPin className="mr-2 w-6 h-6" />
+            <Button className="mt-12 w-full max-w-sm border-2 border-mint bg-transparent px-6 py-6 text-base font-black uppercase tracking-tight text-mint hover:bg-mint hover:text-black rounded-none sm:w-auto sm:max-w-none sm:px-12 sm:py-8 sm:text-xl sm:tracking-tighter">
+              <MapPin className="mr-2 h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
               Explore Charging Network
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-zinc-900 border-white/10 text-white max-w-2xl">
+          <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto border-white/10 bg-zinc-900 text-white">
             <DialogHeader>
               <DialogTitle className="text-3xl font-black italic uppercase italic text-mint">
                 {dialogTitle}

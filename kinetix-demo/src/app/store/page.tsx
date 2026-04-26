@@ -6,15 +6,15 @@ export default function StorePage() {
   const settings = useSiteSettings();
 
   return (
-    <main className="pt-32 pb-24 bg-black min-h-screen px-4 text-center">
+    <main className="min-h-screen bg-black px-4 pb-16 pt-28 text-center md:pb-24 md:pt-32">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-5xl md:text-8xl font-black italic text-white uppercase tracking-tighter mb-8">
+        <h1 className="mb-6 text-4xl font-black italic uppercase tracking-tighter text-white sm:text-5xl md:mb-8 md:text-8xl">
           {settings.storeTitle}
         </h1>
-        <p className="text-xl text-zinc-400 font-bold uppercase tracking-widest mb-12">
+        <p className="mb-10 text-base font-bold uppercase tracking-wide text-zinc-400 sm:text-xl sm:tracking-widest md:mb-12">
           {settings.storeSubtitle}
         </p>
-        <div className="inline-block px-12 py-6 border-2 border-mint text-mint font-black italic text-2xl uppercase">
+        <div className="mx-auto block w-full max-w-md border-2 border-mint px-6 py-4 text-xl font-black italic uppercase text-mint sm:inline-block sm:w-auto sm:px-12 sm:py-6 sm:text-2xl">
           {settings.storeStatus}
         </div>
       </div>

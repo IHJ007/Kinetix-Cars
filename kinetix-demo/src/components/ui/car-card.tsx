@@ -24,7 +24,7 @@ export function CarCard({ car, index = 0 }: CarCardProps) {
       <Link href={`/models/${car.id}`} className="block group">
         <Card className="bg-zinc-900 border-white/10 group-hover:border-mint transition-colors duration-500 rounded-none overflow-hidden h-full">
           <CardHeader className="p-0">
-            <div className="relative h-64 overflow-hidden">
+            <div className="relative h-56 overflow-hidden sm:h-64">
               <img
                 src={car.image}
                 alt={car.name}
@@ -37,12 +37,12 @@ export function CarCard({ car, index = 0 }: CarCardProps) {
               </div>
             </div>
           </CardHeader>
-          <CardContent className="p-6">
-            <CardTitle className="text-2xl font-black italic text-white uppercase group-hover:text-mint transition-colors">
+          <CardContent className="p-5 sm:p-6">
+            <CardTitle className="text-xl font-black italic uppercase text-white transition-colors group-hover:text-mint sm:text-2xl break-words">
               {car.name}
             </CardTitle>
 
-            <p className="mt-2 text-xs font-bold uppercase tracking-widest text-zinc-400">
+            <p className="mt-2 break-words text-[11px] font-bold uppercase tracking-wide text-zinc-400 sm:text-xs sm:tracking-widest">
               {car.model} - {car.year} - {car.slug}
             </p>
 
@@ -54,7 +54,7 @@ export function CarCard({ car, index = 0 }: CarCardProps) {
               {car.tech.slice(0, 2).map((tech) => (
                 <span
                   key={tech}
-                  className="text-[10px] font-black uppercase tracking-wider text-black bg-mint px-2 py-1"
+                  className="bg-mint px-2 py-1 text-[10px] font-black uppercase tracking-wide text-black sm:tracking-wider"
                 >
                   {tech}
                 </span>
@@ -62,8 +62,8 @@ export function CarCard({ car, index = 0 }: CarCardProps) {
             </div>
 
             <div className="mt-6 space-y-2">
-              <div className="flex justify-between items-end mb-2">
-                <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">
+              <div className="mb-2 flex items-end justify-between gap-4">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-zinc-500 sm:text-xs sm:tracking-widest">
                   Range Efficiency
                 </span>
                 <span className="text-sm font-black text-mint italic">
@@ -73,16 +73,16 @@ export function CarCard({ car, index = 0 }: CarCardProps) {
               <Progress value={(car.range / 700) * 100} className="h-1 bg-white/5" />
             </div>
           </CardContent>
-          <CardFooter className="p-6 pt-0 flex items-center justify-between">
+          <CardFooter className="flex items-center justify-between p-5 pt-0 sm:p-6 sm:pt-0">
             <div className="flex flex-col">
-              <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">
+              <span className="text-[11px] font-bold uppercase tracking-wide text-zinc-500 sm:text-xs sm:tracking-widest">
                 Retail Price
               </span>
-              <span className="text-xl font-black text-white italic">{car.price}</span>
+              <span className="text-lg font-black italic text-white sm:text-xl">{car.price}</span>
             </div>
             <Button
               size="icon"
-              className="bg-mint text-black hover:bg-emerald-400 rounded-none w-12 h-12"
+              className="h-11 w-11 rounded-none bg-mint text-black hover:bg-emerald-400 sm:h-12 sm:w-12"
             >
               <Zap className="w-5 h-5 fill-current" />
             </Button>

@@ -22,37 +22,37 @@ export default function ModelsPage() {
   }, []);
 
   return (
-    <main className="pt-32 pb-24 bg-black min-h-screen px-4">
+    <main className="min-h-screen bg-black px-4 pb-16 pt-28 md:pb-24 md:pt-32">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
-          <h1 className="text-5xl md:text-8xl font-black italic text-white uppercase tracking-tighter text-lift">
+        <div className="mb-12 md:mb-16">
+          <h1 className="text-4xl font-black italic uppercase tracking-tighter text-white text-lift sm:text-5xl md:text-8xl">
             The{" "}
-            <span className="text-mint border-2 border-mint px-4 text-glow">
+            <span className="border-2 border-mint px-3 text-mint text-glow sm:px-4">
               Lineup
             </span>
           </h1>
-          <p className="mt-6 text-zinc-300 font-bold uppercase tracking-widest max-w-2xl text-lift">
+          <p className="mt-6 max-w-2xl text-sm font-bold uppercase tracking-wide text-zinc-300 text-lift sm:tracking-widest">
             Engineered for the roads of Bangladesh. Explore our Sedan,
             Hatchback, and SUV categories.
           </p>
         </div>
 
-        <div className="space-y-16">
+        <div className="space-y-12 md:space-y-16">
           {CATEGORY_ORDER.map((category) => {
             const categoryModels = vehicles.filter((car) => car.type === category);
             if (categoryModels.length === 0) return null;
 
             return (
               <section key={category}>
-                <div className="mb-8 flex items-end justify-between gap-6">
-                  <h2 className="text-3xl md:text-4xl font-black italic uppercase tracking-tighter text-white">
+                <div className="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+                  <h2 className="text-2xl font-black italic uppercase tracking-tighter text-white sm:text-3xl md:text-4xl">
                     {category}
                   </h2>
-                  <p className="text-[11px] text-zinc-500 font-bold uppercase tracking-widest">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-zinc-500 sm:tracking-widest">
                     {categoryModels.length} Models Live
                   </p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                   {categoryModels.map((car, index) => (
                     <CarCard key={car.id} car={car} index={index} />
                   ))}

@@ -21,22 +21,22 @@ export default function TechPage() {
   }, [vehicles]);
 
   return (
-    <main className="pt-32 pb-24 bg-black min-h-screen px-4">
+    <main className="min-h-screen bg-black px-4 pb-16 pt-28 md:pb-24 md:pt-32">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-5xl md:text-8xl font-black italic text-white uppercase tracking-tighter mb-12">
+        <h1 className="mb-10 text-4xl font-black italic uppercase tracking-tighter text-white sm:text-5xl md:mb-12 md:text-8xl">
           Beyond <span className="text-mint">Innovation</span>
         </h1>
-        <p className="text-zinc-400 font-bold uppercase tracking-widest max-w-3xl mb-12">
+        <p className="mb-10 max-w-3xl text-sm font-bold uppercase tracking-wide text-zinc-400 sm:tracking-widest md:mb-12">
           Live technology stack synced from Firestore vehicle data.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10">
           {technologyTags.map((tech) => (
-            <div key={tech} className="bg-zinc-900 p-10 border border-white/5">
-              <h2 className="text-2xl font-black italic text-white uppercase mb-4">
+            <div key={tech} className="border border-white/5 bg-zinc-900 p-6 sm:p-10">
+              <h2 className="mb-4 break-words text-xl font-black italic uppercase text-white sm:text-2xl">
                 {tech}
               </h2>
-              <p className="text-zinc-400 font-bold uppercase tracking-widest leading-relaxed">
+              <p className="text-sm font-bold uppercase leading-relaxed tracking-wide text-zinc-400 sm:tracking-widest">
                 Used across our sedan, hatchback, and SUV lineup with realtime
                 updates from the Firestore backend.
               </p>
@@ -47,4 +47,3 @@ export default function TechPage() {
     </main>
   );
 }
-
